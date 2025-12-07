@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/3.4.1/css/swiper.css" integrity="sha512-gCeQCKUJyRCqGOMK0IlMVln/FRC/J1EU+z/0hq6ThcXPyfaVsF6XyKIoNR3lIC4hOzQGU1nmmKj+WC19/G8FuA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+    }
+
+    html, body {
+        height: 100%;
+    }
+
+    ul, li, body, html {
+        margin: 0;
+        padding: 0;
+    }
+
+    ul, li {
+        list-style: none;
+    }
+
+    #wrap {
+        height: 100%;
+        border: 1px solid #eee;
+        max-width: 1300px;
+        margin: 0 auto;
+    }
+
+    .top .swiper {
+        width: 100%;
+        height: 100%;
+        position: relative;
+    }
+
+    .top .swiper-slide {
+        border: 1px dashed gray;
+        text-align: center;
+        height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .hero-inner {
+        height: 200px;
+        display: flex;
+        align-items: center;        
+    }
+
+    .hero-tab {
+        display: flex;
+        height: 100%;
+        border: 1px solid #ddd;        
+        flex-grow: 1;
+    }
+
+    .hero-tab > button {
+        height: 100%;
+        flex-grow: 1;
+    }
+
+    .hero-tab > button.is-active {
+        flex-basis: 200px;
+        flex-grow: 0;
+    }
+
+    .hero-panel {   
+        width: 0;
+        overflow: hidden;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .hero-panel.is-active {
+        flex-grow: 1;
+        padding: 20px 40px;
+    }
+
+    .hero-panel .hero-link-list {        
+        display: grid;
+        column-gap: 40px;
+        row-gap: 20px;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .swiper-pagination-custom-button.active {
+        background-color: white;
+    }
+</style>
+<body>
+    <div id="wrap">
+        <!-- 슬라이드 -->
+        <section class="top">            
+            <div class="swiper">
+                <div class="swiper-wrapper">
+                    <!-- <article class="swiper-slide">
+                        <h3>OO 이벤트</h3>
+                    </article>
+                    <article class="swiper-slide">
+                        <h3>XX 이벤트</h3>
+                    </article>
+                    <article class="swiper-slide">
+                        <h3>EE 이벤트</h3>
+                    </article> -->
+                </div>                
+                <div class="swiper-pagination-custom"></div>
+                <div class="swiper-pagination swiper-pagination-bullets"></div>
+            </div>
+        </section>
+
+        <!-- 찾아보고, 물어보고 -->
+        <section class="hero">            
+            <div class="hero-inner hero-tab-area">
+                <div class="hero-tab">
+                    <button aria-controls="find">찾아보고</button>            
+                    <div class="hero-panel">
+                        <h4>찾아보고</h4>
+                        <ul class="hero-link-list">
+                            <li>리스트1</li>
+                            <li>리스트2</li>
+                            <li>리스트3</li>
+                            <li>리스트4</li>
+                            <li>리스트5</li>
+                            <li>리스트6</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="hero-tab">
+                    <button aria-controls="ask">물어보고</button>            
+                    <div class="hero-panel">
+                        <h4>물어보고</h4>
+                        <ul class="hero-link-list">
+                            <li>리스트1</li>
+                            <li>리스트2</li>
+                            <li>리스트3</li>
+                            <li>리스트4</li>
+                            <li>리스트5</li>
+                            <li>리스트6</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="hero-tab">
+                    <button aria-controls="bark">짖어보고</button>            
+                    <div class="hero-panel">
+                        <h4>짖어보고</h4>
+                        <ul class="hero-link-list">
+                            <li>리스트1</li>
+                            <li>리스트2</li>
+                            <li>리스트3</li>
+                            <li>리스트4</li>
+                            <li>리스트5</li>
+                            <li>리스트6</li>
+                        </ul>
+                    </div>
+                </div>                  
+            </div>      
+        </section>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/3.4.1/js/swiper.jquery.min.js" integrity="sha512-hl4rX0qVWf45JcKL09e66dvwaJrlGuYpmXzp9vUQGf2lyHRXdR8sC1rcW+yJWYlNYO/iMYwIZpbmlU29VvftNA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+        $(function(){                    
+        var text = ['첫번째','두번째','세번째','네번째'];
+
+        var html = '';
+
+        text.forEach(function(t) {
+            html += '<div class="swiper-slide">' + t + '</div>';
+        });
+
+        $('.top .swiper .swiper-wrapper').html(html);
+        
+        var topCustomSwiper = new Swiper('.top .swiper', {
+            pagination: '.swiper-pagination-bullets',
+            paginationClickable: true,
+            paginationType: 'bullets',
+
+            onInit: function(swiper) {
+                initTopCustomSwiperButtons(swiper.activeIndex);
+            },
+            onSlideChangeStart: function(swiper) {
+                $('.swiper-pagination-custom-button').removeClass('active');
+                $('.swiper-pagination-custom-button').eq(swiper.activeIndex).addClass('active');
+            }
+        });
+
+        function initTopCustomSwiperButtons(index) {
+            var html = '';
+
+            for (var i = 0; i < text.length; i++){
+                html += '<button class="swiper-pagination-custom-button ' + (i === index ? 'active' : '') + '">'
+                + text[i] +
+                '</button>';
+            }
+
+            $('.swiper-pagination-custom').html(html);
+        }
+
+
+
+            
+            $('.hero-tab-area .hero-tab > button').each(function(idx, el) {                                                
+                const controlTab = $(this).attr('aria-controls');                
+                const controller = controlTab + '-controller';
+
+                $(this).next().attr('id', controlTab);
+                
+                $(this).attr({
+                    'id': controller,
+                    'aria-expanded':  'false' 
+                });
+
+                $('#' + controlTab).attr('aria-labelledby', controller);                            
+            })        
+            
+            $('.hero-tab-area .hero-tab > button').click(function(){                
+                if($(this).hasClass('is-active')){
+                    return;
+                }
+
+                // Clicked
+                const $controlTab = $('#' + $(this).attr('aria-controls')); 
+                const $clickedButton = $('#' + $(this).attr('aria-controls') + '-controller');
+                                    
+                $controlTab.css({
+                    width: 'auto',
+                    display: 'flex',
+                    visibility: 'hidden',                                                          
+                })
+
+                const autoWidth = $controlTab.width();
+
+                $controlTab.css({
+                    width: '0',                    
+                    visibility: 'visible',                    
+                })
+
+                $controlTab.animate({width : autoWidth}, 500, function(){
+                    $(this).addClass('is-active');
+
+                    $('.hero-tab-area .hero-tab > button').removeClass('is-active');
+                    $clickedButton.addClass('is-active');
+                    $clickedButton.attr('aria-expanded', 'true');
+                })
+
+                const $activedTab = $('.hero-panel.is-active');
+
+                $activedTab.animate({width : 0}, 300, function(){
+                    $(this).removeClass('is-active');
+                })
+            })
+
+            $('.hero-tab-area .hero-tab > button').eq(0).click();
+        })        
+    </script>
+</body>
+</html>
